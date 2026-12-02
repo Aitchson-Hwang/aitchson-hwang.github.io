@@ -245,6 +245,7 @@
         <h2 id="about-heading">About</h2>
         <p>I’m a Ph.D. candidate in Cyber Science and Technology at Sun Yat-sen University.</p>
         <p>I work on vision-language models, large vision models, and multimedia security. My research focuses on watermarking, copyright protection for generative models, image restoration, and transferable adversarial attacks.</p>
+        <p>From March to November 2026, I worked as a research intern at JD.com.</p>
       </div>
       <img class="portrait" src="assets/avatar.jpg" width="168" height="168" alt="Portrait of Wenhong Huang">
     </section>
@@ -252,6 +253,45 @@
     <section class="work" aria-labelledby="work-heading">
       <h2 id="work-heading">Selected Work</h2>
       <ul class="work-list">
+        <li>
+          <h3>The Company You Keep: Modeling Product Context for Search Advertising Image Generation</h3>
+          <p class="authors"><strong>Wenhong Huang</strong>, Weizhen Wang, Wei Feng, Ke Cao, Shen Zhang, Lu Wang, Haohan Wang, Jiahao Fan, Yexing Xu, Ao Ma, Zheng Zhang, Jingjing Lv, Changping Peng, Fangjun Huang</p>
+          <p class="venue"><em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2027, accepted.</p>
+          <details class="work-details">
+            <summary>Abstract</summary>
+            <p>
+              In e-commerce search systems, an advertising image is displayed alongside competing products—the company it keeps, yet existing methods generate ad images from the target product alone, ignoring contextual impact.
+              We formulate a context-aware advertising image generation paradigm for e-commerce search, where historically co-displayed products are aggregated to represent the target product’s potential competitive environment and guide image generation.
+              Our framework first introduces a Context Modeling Module that models multimodal context information, predicts target-dependent relevance scores to reweight and denoise multimodal context features, encodes interactions into a context memory, and queries the memory with the target product to extract target-specific competitive features.
+              These features are then processed by a Context Comparative Strategist, specialized through supervised fine-tuning to make two context-conditioned decisions: (i) determining a semantic plan for image generation, and (ii) predicting the click-through rate ranking of generated rollouts.
+              The semantic plan is decoded into an advertising image by a diffusion decoder, while the predicted ranking is converted into relative rewards for Group Relative Policy Optimization to generate images with higher expected click-through rates.
+              We further construct ContextAd, the first large-scale search-context advertising dataset, containing more than 7 million target-context associations and 22 million click records.
+              Extensive offline and online evaluations demonstrate the effectiveness of the proposed paradigm for reward learning and ad image generation for e-commerce search.
+              Upon acceptance, we will release code, checkpoints, and all ContextAd data with real target–context records, co-impression weights, CTRs, and scripts reproducing the main results.
+            </p>
+          </details>
+        </li>
+        <li>
+          <h3>When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</h3>
+          <p class="authors"><strong>Wenhong Huang</strong>, Shen Zhang, Jiahao Fan, Weizhen Wang, Ke Cao, Haohan Wang, Yexing Xu, Wei Feng, Yuxin Qin, Ao Ma, Yuhao Luo, Jinyuan Zhao, Zheng Zhang, Jingjing Lv, Changping Peng, Fangjun Huang</p>
+          <p class="venue"><em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2027, accepted.</p>
+          <details class="work-details">
+            <summary>Abstract</summary>
+            <p>
+              Multimodal advertisement generation aims to synthesize coordinated and user-engaging advertisement image-title pairs.
+              However, existing decoupled paradigms often suffer from limited multimodal synergy and unimodal reward bias.
+              Motivated by the insight that “images speak with titles”, we propose CoDiA, the first Cooperative Diffusion–Autoregressive paradigm for joint advertisement image and title generation.
+              Within this paradigm, an autoregressive semantic planner (AR planner) jointly predicts advertisement titles and visual priors, organizing textual messages and visual semantics within a shared multimodal perception space.
+              These semantic signals then condition a diffusion-based visual renderer (DM renderer) to synthesize semantically aligned, high-fidelity advertisement images.
+              To enhance multimodal synergy, we introduce Self-Evaluation Coordination (SEC).
+              It reuses the AR planner to self-assess the coordination quality of the generated title and visual priors, and revises suboptimal plans before image synthesis, thereby avoiding costly post-rendering correction.
+              Furthermore, to eliminate unimodal reward bias, we directly model unbiased click-through rate (CTR) feedback from image-title pairs, and develop Multimodal Group Relative Policy Optimization (MGRPO) to jointly optimize the AR planner and DM renderer toward user preferences.
+              Additionally, we construct MAd, the first large-scale Multimodal Advertisement dataset, covering over 3.27 million advertisement image-title pairs and 351 million real user interactions.
+              Offline and online experiments show that CoDiA achieves state-of-the-art multimodal generation quality and real-world advertisement effectiveness.
+              The code and dataset will be made publicly available upon acceptance.
+            </p>
+          </details>
+        </li>
         <li>
           <h3>New Visible Watermark Protection Mechanism Based on Information Hiding</h3>
           <p class="authors"><strong>Wenhong Huang</strong>, Yunshu Dai, Jianwei Fei, Fangjun Huang</p>
@@ -263,8 +303,20 @@
             <a href="https://github.com/Aitchson-Hwang/adversarial_visible_watermarking" target="_blank" rel="noreferrer" aria-label="Code: New Visible Watermark Protection Mechanism Based on Information Hiding">Code</a>
           </div>
           <details class="work-details">
-            <summary>Details</summary>
-            <p>The mechanism improves robustness against watermark removal and manipulation. The code includes a reproducible implementation for benchmarking.</p>
+            <summary>Abstract</summary>
+            <p>
+              With the rise of digital media, protecting image property has become a critical issue.
+              Visible watermarks, once a key tool for copyright protection, have become increasingly vulnerable to removal methods using deep neural networks (DNNs).
+              This poses a significant threat to the ability of visible watermarks to protect image ownership and copyright.
+              To address this increasingly severe challenge, we propose a novel visible watermark protection mechanism based on information hiding.
+              Unlike traditional methods of directly adding perturbations to protected images, we hide adversarial perturbations in watermarked images through a specially designed reversible information exchange (RIE) module, which includes multiple discrete wavelet transform (DWT) and affine coupling blocks.
+              This design can concentrate the perturbations on textured areas of the watermarked images, making them less visually noticeable.
+              Meanwhile, theoretical analysis indicates that the difference between the adversarial image (i.e., the watermarked image after embedding the adversarial perturbation) generated by our method and the watermarked image is completely controllable.
+              To evaluate the proposed mechanism in various scenarios, based on several widely used datasets (i.e., LOGO-Gray, LOGO-H, and LOGO-L), we further synthesize two new datasets, namely LOGO-Multi and LOGO-Full.
+              LOGO-Multi contains images embedded with multiple watermarks, and LOGO-Full contains images embedded with a watermark covering the whole image.
+              Extensive testing on five datasets demonstrates that, compared to the baseline methods, the proposed scheme can greatly improve the visual quality of adversarial images and enhance their capability to resist various watermark removal techniques.
+              Code will be available at <a href="https://github.com/Aitchson-Hwang/adversarial_visible_watermarking">https://github.com/Aitchson-Hwang/<wbr>adversarial_visible_watermarking</a>.
+            </p>
           </details>
         </li>
         <li>
@@ -278,8 +330,22 @@
             <a href="https://github.com/Aitchson-Hwang/MNet" target="_blank" rel="noreferrer" aria-label="Code: MNet">Code</a>
           </div>
           <details class="work-details">
-            <summary>Details</summary>
-            <p>MNet handles diverse watermark patterns. The open-source code supports reproducible evaluation.</p>
+            <summary>Abstract</summary>
+            <p>
+              Superimposing visible watermarks on images is an efficient way to indicate ownership and prevent potential unauthorized use.
+              Visible watermark removal technology is receiving increasing attention from researchers due to its ability to enhance the robustness of visible watermarks.
+              In this paper, we propose MNet, a novel multi-scale network for visible watermark removal.
+              In MNet, a variable number of simple U-Nets are stacked in each scale.
+              There are two branches in MNet, i.e., the background restoration branch and the mask prediction branch.
+              In the background restoration branch, we propose a different approach from current methods.
+              Instead of directly reconstructing the background image, we pay great attention to predicting the anti-watermark image.
+              In the watermark mask prediction branch, we adopt dice loss.
+              This further supervises the predicted mask for better prediction accuracy.
+              To make information flow more effective, we employ cross-layer feature fusion and intra-layer feature fusion among U-Nets.
+              Moreover, a scale reduction module is employed to capture multi-scale information effectively.
+              Our approach is evaluated on three different datasets, and the experimental results show that our approach achieves better performance than other state-of-the-art methods.
+              Code will be available at <a href="https://github.com/Aitchson-Hwang/MNet">https://github.com/Aitchson-Hwang/MNet</a>.
+            </p>
           </details>
         </li>
         <li>
@@ -288,8 +354,14 @@
           <p class="venue"><em>Journal of Software</em>, accepted (in Chinese).</p>
           <p class="work-description">Uses speaker information to improve the effectiveness of audio adversarial attacks while keeping perturbations perceptually plausible.</p>
           <details class="work-details">
-            <summary>Details</summary>
-            <p>The study examines how to preserve speaker traits under practical threat settings.</p>
+            <summary>Abstract</summary>
+            <p>
+              With the continuous deepening of research on audio adversarial attacks, improving the transferability of adversarial samples while ensuring their imperceptibility has become one of the research hotspots.
+              This paper proposes a new method called SIAttack (Speak Information Attack) that can simultaneously improve the imperceptibility and transferability of adversarial audio.
+              Specifically, SIAttack disentangles the speaker information from the content information in the original audio, and then applies small perturbations to the speaker information while keeping the content information unchanged, thereby achieving efficient attacks on the speaker recognition system while keeping the content information unchanged.
+              The experimental results on four speaker recognition models and three mainstream commercial APIs show that the adversarial audio generated by SIAttack is almost indistinguishable from the original audio, and can mislead all models with a high success rate.
+              In addition, the transfer success rate on speaker recognition models can reach up to 100%.
+            </p>
           </details>
         </li>
       </ul>
