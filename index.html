@@ -138,19 +138,34 @@
 
     .work-list {
       margin: 0;
-      padding-inline-start: 1.25rem;
+      padding: 0;
+      list-style: none;
     }
 
     .work-list > li {
-      padding-inline-start: 0.2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 35%;
+      align-items: start;
+      gap: 0.75rem 1.5rem;
     }
 
     .work-list > li + li {
-      margin-top: 1.4rem;
+      margin-top: 1.75rem;
     }
 
-    .work-list > li::marker {
-      color: var(--muted);
+    .work-figure {
+      display: block;
+      padding: 0.35rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 0.35rem;
+      cursor: zoom-in;
+    }
+
+    .work-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     h3 {
@@ -196,6 +211,10 @@
     }
 
     @media (max-width: 40rem) {
+      .work-list > li {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       main {
         padding-top: 1.8rem;
       }
@@ -252,123 +271,148 @@
 
     <section class="work" aria-labelledby="work-heading">
       <h2 id="work-heading">Selected Work</h2>
-      <ul class="work-list">
+      <ul class="work-list" role="list">
         <li>
-          <h3>The Company You Keep: Modeling Product Context for Search Advertising Image Generation</h3>
-          <p class="authors"><strong>Wenhong Huang</strong>, Weizhen Wang, Wei Feng, Ke Cao, Shen Zhang, Lu Wang, Haohan Wang, Jiahao Fan, Yexing Xu, Ao Ma, Zheng Zhang, Jingjing Lv, Changping Peng, Fangjun Huang</p>
-          <p class="venue"><em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2027, accepted.</p>
-          <div class="work-links">
-            <a href="https://github.com/JD-GenX/Context_Aware_Gen" target="_blank" rel="noreferrer" aria-label="Code: The Company You Keep">Code</a>
+          <div>
+            <h3>The Company You Keep: Modeling Product Context for Search Advertising Image Generation</h3>
+            <p class="authors"><strong>Wenhong Huang</strong>, Weizhen Wang, Wei Feng, Ke Cao, Shen Zhang, Lu Wang, Haohan Wang, Jiahao Fan, Yexing Xu, Ao Ma, Zheng Zhang, Jingjing Lv, Changping Peng, Fangjun Huang</p>
+            <p class="venue"><em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2027, accepted.</p>
+            <div class="work-links">
+              <a href="https://github.com/JD-GenX/Context_Aware_Gen" target="_blank" rel="noreferrer" aria-label="Code: The Company You Keep">Code</a>
+            </div>
+            <details class="work-details">
+              <summary>Abstract</summary>
+              <p>
+                In e-commerce search systems, an advertising image is displayed alongside competing products—the company it keeps, yet existing methods generate ad images from the target product alone, ignoring contextual impact.
+                We formulate a context-aware advertising image generation paradigm for e-commerce search, where historically co-displayed products are aggregated to represent the target product’s potential competitive environment and guide image generation.
+                Our framework first introduces a Context Modeling Module that models multimodal context information, predicts target-dependent relevance scores to reweight and denoise multimodal context features, encodes interactions into a context memory, and queries the memory with the target product to extract target-specific competitive features.
+                These features are then processed by a Context Comparative Strategist, specialized through supervised fine-tuning to make two context-conditioned decisions: (i) determining a semantic plan for image generation, and (ii) predicting the click-through rate ranking of generated rollouts.
+                The semantic plan is decoded into an advertising image by a diffusion decoder, while the predicted ranking is converted into relative rewards for Group Relative Policy Optimization to generate images with higher expected click-through rates.
+                We further construct ContextAd, the first large-scale search-context advertising dataset, containing more than 7 million target-context associations and 22 million click records.
+                Extensive offline and online evaluations demonstrate the effectiveness of the proposed paradigm for reward learning and ad image generation for e-commerce search.
+                Upon acceptance, we will release code, checkpoints, and all ContextAd data with real target–context records, co-impression weights, CTRs, and scripts reproducing the main results.
+              </p>
+            </details>
           </div>
-          <details class="work-details">
-            <summary>Abstract</summary>
-            <p>
-              In e-commerce search systems, an advertising image is displayed alongside competing products—the company it keeps, yet existing methods generate ad images from the target product alone, ignoring contextual impact.
-              We formulate a context-aware advertising image generation paradigm for e-commerce search, where historically co-displayed products are aggregated to represent the target product’s potential competitive environment and guide image generation.
-              Our framework first introduces a Context Modeling Module that models multimodal context information, predicts target-dependent relevance scores to reweight and denoise multimodal context features, encodes interactions into a context memory, and queries the memory with the target product to extract target-specific competitive features.
-              These features are then processed by a Context Comparative Strategist, specialized through supervised fine-tuning to make two context-conditioned decisions: (i) determining a semantic plan for image generation, and (ii) predicting the click-through rate ranking of generated rollouts.
-              The semantic plan is decoded into an advertising image by a diffusion decoder, while the predicted ranking is converted into relative rewards for Group Relative Policy Optimization to generate images with higher expected click-through rates.
-              We further construct ContextAd, the first large-scale search-context advertising dataset, containing more than 7 million target-context associations and 22 million click records.
-              Extensive offline and online evaluations demonstrate the effectiveness of the proposed paradigm for reward learning and ad image generation for e-commerce search.
-              Upon acceptance, we will release code, checkpoints, and all ContextAd data with real target–context records, co-impression weights, CTRs, and scripts reproducing the main results.
-            </p>
-          </details>
+          <a class="work-figure" href="assets/paper-figures/context-aware-gen.png" target="_blank" rel="noreferrer" aria-label="View the full-size product context diagram">
+            <img src="assets/paper-figures/previews/context-aware-gen.webp" width="880" height="433" loading="lazy" decoding="async" alt="Product context informs the strategist’s layout plan and the diffusion renderer’s search ad.">
+          </a>
         </li>
         <li>
-          <h3>When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</h3>
-          <p class="authors"><strong>Wenhong Huang</strong>, Shen Zhang, Jiahao Fan, Weizhen Wang, Ke Cao, Haohan Wang, Yexing Xu, Wei Feng, Yuxin Qin, Ao Ma, Yuhao Luo, Jinyuan Zhao, Zheng Zhang, Jingjing Lv, Changping Peng, Fangjun Huang</p>
-          <p class="venue"><em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2027, accepted.</p>
-          <div class="work-links">
-            <a href="https://github.com/JD-GenX/CoDiA" target="_blank" rel="noreferrer" aria-label="Code: When Images Speak with Titles">Code</a>
+          <div>
+            <h3>When Images Speak with Titles: Cooperative Diffusion and Autoregressive Models for Multimodal Advertisement Generation</h3>
+            <p class="authors"><strong>Wenhong Huang</strong>, Shen Zhang, Jiahao Fan, Weizhen Wang, Ke Cao, Haohan Wang, Yexing Xu, Wei Feng, Yuxin Qin, Ao Ma, Yuhao Luo, Jinyuan Zhao, Zheng Zhang, Jingjing Lv, Changping Peng, Fangjun Huang</p>
+            <p class="venue"><em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2027, accepted.</p>
+            <div class="work-links">
+              <a href="https://github.com/JD-GenX/CoDiA" target="_blank" rel="noreferrer" aria-label="Code: When Images Speak with Titles">Code</a>
+            </div>
+            <details class="work-details">
+              <summary>Abstract</summary>
+              <p>
+                Multimodal advertisement generation aims to synthesize coordinated and user-engaging advertisement image-title pairs.
+                However, existing decoupled paradigms often suffer from limited multimodal synergy and unimodal reward bias.
+                Motivated by the insight that “images speak with titles”, we propose CoDiA, the first Cooperative Diffusion–Autoregressive paradigm for joint advertisement image and title generation.
+                Within this paradigm, an autoregressive semantic planner (AR planner) jointly predicts advertisement titles and visual priors, organizing textual messages and visual semantics within a shared multimodal perception space.
+                These semantic signals then condition a diffusion-based visual renderer (DM renderer) to synthesize semantically aligned, high-fidelity advertisement images.
+                To enhance multimodal synergy, we introduce Self-Evaluation Coordination (SEC).
+                It reuses the AR planner to self-assess the coordination quality of the generated title and visual priors, and revises suboptimal plans before image synthesis, thereby avoiding costly post-rendering correction.
+                Furthermore, to eliminate unimodal reward bias, we directly model unbiased click-through rate (CTR) feedback from image-title pairs, and develop Multimodal Group Relative Policy Optimization (MGRPO) to jointly optimize the AR planner and DM renderer toward user preferences.
+                Additionally, we construct MAd, the first large-scale Multimodal Advertisement dataset, covering over 3.27 million advertisement image-title pairs and 351 million real user interactions.
+                Offline and online experiments show that CoDiA achieves state-of-the-art multimodal generation quality and real-world advertisement effectiveness.
+                The code and dataset will be made publicly available upon acceptance.
+              </p>
+            </details>
           </div>
-          <details class="work-details">
-            <summary>Abstract</summary>
-            <p>
-              Multimodal advertisement generation aims to synthesize coordinated and user-engaging advertisement image-title pairs.
-              However, existing decoupled paradigms often suffer from limited multimodal synergy and unimodal reward bias.
-              Motivated by the insight that “images speak with titles”, we propose CoDiA, the first Cooperative Diffusion–Autoregressive paradigm for joint advertisement image and title generation.
-              Within this paradigm, an autoregressive semantic planner (AR planner) jointly predicts advertisement titles and visual priors, organizing textual messages and visual semantics within a shared multimodal perception space.
-              These semantic signals then condition a diffusion-based visual renderer (DM renderer) to synthesize semantically aligned, high-fidelity advertisement images.
-              To enhance multimodal synergy, we introduce Self-Evaluation Coordination (SEC).
-              It reuses the AR planner to self-assess the coordination quality of the generated title and visual priors, and revises suboptimal plans before image synthesis, thereby avoiding costly post-rendering correction.
-              Furthermore, to eliminate unimodal reward bias, we directly model unbiased click-through rate (CTR) feedback from image-title pairs, and develop Multimodal Group Relative Policy Optimization (MGRPO) to jointly optimize the AR planner and DM renderer toward user preferences.
-              Additionally, we construct MAd, the first large-scale Multimodal Advertisement dataset, covering over 3.27 million advertisement image-title pairs and 351 million real user interactions.
-              Offline and online experiments show that CoDiA achieves state-of-the-art multimodal generation quality and real-world advertisement effectiveness.
-              The code and dataset will be made publicly available upon acceptance.
-            </p>
-          </details>
+          <a class="work-figure" href="assets/paper-figures/codia.png" target="_blank" rel="noreferrer" aria-label="View the full-size CoDiA diagram">
+            <img src="assets/paper-figures/previews/codia.webp" width="880" height="402" loading="lazy" decoding="async" alt="CoDiA’s autoregressive planner and diffusion renderer generate an ad title and image together.">
+          </a>
         </li>
         <li id="vidmark">
-          <h3>An Efficient and Effective Watermarking Scheme for the Protection of the Intellectual Property Rights of Video Generative Models</h3>
-          <p class="authors"><strong>Wenhong Huang</strong>, Jianwei Fei, Benedetta Tondi, Bin Ma, Fangjun Huang</p>
-          <p class="venue"><em>arXiv preprint</em>, arXiv:2609.23586, 2026.</p>
-          <div class="work-links">
-            <a href="https://arxiv.org/abs/2609.23586" target="_blank" rel="noreferrer" aria-label="Paper: An Efficient and Effective Watermarking Scheme for the Protection of the Intellectual Property Rights of Video Generative Models">Paper</a>
+          <div>
+            <h3>An Efficient and Effective Watermarking Scheme for the Protection of the Intellectual Property Rights of Video Generative Models</h3>
+            <p class="authors"><strong>Wenhong Huang</strong>, Jianwei Fei, Benedetta Tondi, Bin Ma, Fangjun Huang</p>
+            <p class="venue"><em>arXiv preprint</em>, arXiv:2609.23586, 2026.</p>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2609.23586" target="_blank" rel="noreferrer" aria-label="Paper: An Efficient and Effective Watermarking Scheme for the Protection of the Intellectual Property Rights of Video Generative Models">Paper</a>
+            </div>
+            <details class="work-details">
+              <summary>Abstract</summary>
+              <p>
+                We train video generators to embed a model-specific watermark in the videos they produce. The watermark lets an owner check whether a particular video came from the protected generator. By reading the watermark across several outputs from a suspect model, the owner can also test whether that model is a copy.
+                Our watermarking network, VidMark, combines a two-scale wavelet decomposition with temporal attention across frames. We then freeze its decoder and use it to fine-tune each generator so that the watermark can be recovered without visibly changing the video.
+                In experiments with Stable Video Diffusion, Open-Sora, and Wan, watermark extraction accuracy exceeded 99%, and verification accuracy reached 100% on both tasks. We also tested attacks on the videos and on the models themselves and found that the watermarks remained detectable across a range of distortions.
+              </p>
+            </details>
           </div>
-          <details class="work-details">
-            <summary>Abstract</summary>
-            <p>
-              We train video generators to embed a model-specific watermark in the videos they produce. The watermark lets an owner check whether a particular video came from the protected generator. By reading the watermark across several outputs from a suspect model, the owner can also test whether that model is a copy.
-              Our watermarking network, VidMark, combines a two-scale wavelet decomposition with temporal attention across frames. We then freeze its decoder and use it to fine-tune each generator so that the watermark can be recovered without visibly changing the video.
-              In experiments with Stable Video Diffusion, Open-Sora, and Wan, watermark extraction accuracy exceeded 99%, and verification accuracy reached 100% on both tasks. We also tested attacks on the videos and on the models themselves and found that the watermarks remained detectable across a range of distortions.
-            </p>
-          </details>
+          <a class="work-figure" href="assets/paper-figures/vidmark.png" target="_blank" rel="noreferrer" aria-label="View the full-size VidMark diagram">
+            <img src="assets/paper-figures/previews/vidmark.webp" width="880" height="594" loading="lazy" decoding="async" alt="The video generation pipeline and the VidMark decoder used to fine-tune it with a model signature.">
+          </a>
         </li>
         <li>
-          <h3>New Visible Watermark Protection Mechanism Based on Information Hiding</h3>
-          <p class="authors"><strong>Wenhong Huang</strong>, Yunshu Dai, Jianwei Fei, Fangjun Huang</p>
-          <p class="venue"><em>IEEE Transactions on Information Forensics and Security (TIFS)</em>, 20: 7764–7776, 2025.</p>
-          <p class="work-description">Uses information hiding to make visible watermarks more robust while preserving visual quality.</p>
-          <div class="work-links">
-            <a href="https://ieeexplore.ieee.org/abstract/document/11095771" target="_blank" rel="noreferrer" aria-label="Paper: New Visible Watermark Protection Mechanism Based on Information Hiding">Paper</a>
-            <span class="link-divider" aria-hidden="true">|</span>
-            <a href="https://github.com/Aitchson-Hwang/adversarial_visible_watermarking" target="_blank" rel="noreferrer" aria-label="Code: New Visible Watermark Protection Mechanism Based on Information Hiding">Code</a>
+          <div>
+            <h3>New Visible Watermark Protection Mechanism Based on Information Hiding</h3>
+            <p class="authors"><strong>Wenhong Huang</strong>, Yunshu Dai, Jianwei Fei, Fangjun Huang</p>
+            <p class="venue"><em>IEEE Transactions on Information Forensics and Security (TIFS)</em>, 20: 7764–7776, 2025.</p>
+            <p class="work-description">Uses information hiding to make visible watermarks more robust while preserving visual quality.</p>
+            <div class="work-links">
+              <a href="https://ieeexplore.ieee.org/abstract/document/11095771" target="_blank" rel="noreferrer" aria-label="Paper: New Visible Watermark Protection Mechanism Based on Information Hiding">Paper</a>
+              <span class="link-divider" aria-hidden="true">|</span>
+              <a href="https://github.com/Aitchson-Hwang/adversarial_visible_watermarking" target="_blank" rel="noreferrer" aria-label="Code: New Visible Watermark Protection Mechanism Based on Information Hiding">Code</a>
+            </div>
+            <details class="work-details">
+              <summary>Abstract</summary>
+              <p>
+                With the rise of digital media, protecting image property has become a critical issue.
+                Visible watermarks, once a key tool for copyright protection, have become increasingly vulnerable to removal methods using deep neural networks (DNNs).
+                This poses a significant threat to the ability of visible watermarks to protect image ownership and copyright.
+                To address this increasingly severe challenge, we propose a novel visible watermark protection mechanism based on information hiding.
+                Unlike traditional methods of directly adding perturbations to protected images, we hide adversarial perturbations in watermarked images through a specially designed reversible information exchange (RIE) module, which includes multiple discrete wavelet transform (DWT) and affine coupling blocks.
+                This design can concentrate the perturbations on textured areas of the watermarked images, making them less visually noticeable.
+                Meanwhile, theoretical analysis indicates that the difference between the adversarial image (i.e., the watermarked image after embedding the adversarial perturbation) generated by our method and the watermarked image is completely controllable.
+                To evaluate the proposed mechanism in various scenarios, based on several widely used datasets (i.e., LOGO-Gray, LOGO-H, and LOGO-L), we further synthesize two new datasets, namely LOGO-Multi and LOGO-Full.
+                LOGO-Multi contains images embedded with multiple watermarks, and LOGO-Full contains images embedded with a watermark covering the whole image.
+                Extensive testing on five datasets demonstrates that, compared to the baseline methods, the proposed scheme can greatly improve the visual quality of adversarial images and enhance their capability to resist various watermark removal techniques.
+                Code will be available at <a href="https://github.com/Aitchson-Hwang/adversarial_visible_watermarking">https://github.com/Aitchson-Hwang/<wbr>adversarial_visible_watermarking</a>.
+              </p>
+            </details>
           </div>
-          <details class="work-details">
-            <summary>Abstract</summary>
-            <p>
-              With the rise of digital media, protecting image property has become a critical issue.
-              Visible watermarks, once a key tool for copyright protection, have become increasingly vulnerable to removal methods using deep neural networks (DNNs).
-              This poses a significant threat to the ability of visible watermarks to protect image ownership and copyright.
-              To address this increasingly severe challenge, we propose a novel visible watermark protection mechanism based on information hiding.
-              Unlike traditional methods of directly adding perturbations to protected images, we hide adversarial perturbations in watermarked images through a specially designed reversible information exchange (RIE) module, which includes multiple discrete wavelet transform (DWT) and affine coupling blocks.
-              This design can concentrate the perturbations on textured areas of the watermarked images, making them less visually noticeable.
-              Meanwhile, theoretical analysis indicates that the difference between the adversarial image (i.e., the watermarked image after embedding the adversarial perturbation) generated by our method and the watermarked image is completely controllable.
-              To evaluate the proposed mechanism in various scenarios, based on several widely used datasets (i.e., LOGO-Gray, LOGO-H, and LOGO-L), we further synthesize two new datasets, namely LOGO-Multi and LOGO-Full.
-              LOGO-Multi contains images embedded with multiple watermarks, and LOGO-Full contains images embedded with a watermark covering the whole image.
-              Extensive testing on five datasets demonstrates that, compared to the baseline methods, the proposed scheme can greatly improve the visual quality of adversarial images and enhance their capability to resist various watermark removal techniques.
-              Code will be available at <a href="https://github.com/Aitchson-Hwang/adversarial_visible_watermarking">https://github.com/Aitchson-Hwang/<wbr>adversarial_visible_watermarking</a>.
-            </p>
-          </details>
+          <a class="work-figure" href="assets/paper-figures/visible-watermark-protection.png" target="_blank" rel="noreferrer" aria-label="View the full-size visible watermark protection diagram">
+            <img src="assets/paper-figures/previews/visible-watermark-protection.webp" width="880" height="347" loading="lazy" decoding="async" alt="A reversible information exchange module combines a watermarked image with a perturbation.">
+          </a>
         </li>
         <li>
-          <h3>MNet: A Multi-Scale Network for Visible Watermark Removal</h3>
-          <p class="authors"><strong>Wenhong Huang</strong>, Yunshu Dai, Jianwei Fei, Fangjun Huang</p>
-          <p class="venue"><em>Neural Networks</em>, 183: 106961, 2025.</p>
-          <p class="work-description">A multi-scale image restoration network that recovers detail and suppresses artifacts during visible watermark removal.</p>
-          <div class="work-links">
-            <a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608024008906" target="_blank" rel="noreferrer" aria-label="Paper: MNet">Paper</a>
-            <span class="link-divider" aria-hidden="true">|</span>
-            <a href="https://github.com/Aitchson-Hwang/MNet" target="_blank" rel="noreferrer" aria-label="Code: MNet">Code</a>
+          <div>
+            <h3>MNet: A Multi-Scale Network for Visible Watermark Removal</h3>
+            <p class="authors"><strong>Wenhong Huang</strong>, Yunshu Dai, Jianwei Fei, Fangjun Huang</p>
+            <p class="venue"><em>Neural Networks</em>, 183: 106961, 2025.</p>
+            <p class="work-description">A multi-scale image restoration network that recovers detail and suppresses artifacts during visible watermark removal.</p>
+            <div class="work-links">
+              <a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608024008906" target="_blank" rel="noreferrer" aria-label="Paper: MNet">Paper</a>
+              <span class="link-divider" aria-hidden="true">|</span>
+              <a href="https://github.com/Aitchson-Hwang/MNet" target="_blank" rel="noreferrer" aria-label="Code: MNet">Code</a>
+            </div>
+            <details class="work-details">
+              <summary>Abstract</summary>
+              <p>
+                Superimposing visible watermarks on images is an efficient way to indicate ownership and prevent potential unauthorized use.
+                Visible watermark removal technology is receiving increasing attention from researchers due to its ability to enhance the robustness of visible watermarks.
+                In this paper, we propose MNet, a novel multi-scale network for visible watermark removal.
+                In MNet, a variable number of simple U-Nets are stacked in each scale.
+                There are two branches in MNet, i.e., the background restoration branch and the mask prediction branch.
+                In the background restoration branch, we propose a different approach from current methods.
+                Instead of directly reconstructing the background image, we pay great attention to predicting the anti-watermark image.
+                In the watermark mask prediction branch, we adopt dice loss.
+                This further supervises the predicted mask for better prediction accuracy.
+                To make information flow more effective, we employ cross-layer feature fusion and intra-layer feature fusion among U-Nets.
+                Moreover, a scale reduction module is employed to capture multi-scale information effectively.
+                Our approach is evaluated on three different datasets, and the experimental results show that our approach achieves better performance than other state-of-the-art methods.
+                Code will be available at <a href="https://github.com/Aitchson-Hwang/MNet">https://github.com/Aitchson-Hwang/MNet</a>.
+              </p>
+            </details>
           </div>
-          <details class="work-details">
-            <summary>Abstract</summary>
-            <p>
-              Superimposing visible watermarks on images is an efficient way to indicate ownership and prevent potential unauthorized use.
-              Visible watermark removal technology is receiving increasing attention from researchers due to its ability to enhance the robustness of visible watermarks.
-              In this paper, we propose MNet, a novel multi-scale network for visible watermark removal.
-              In MNet, a variable number of simple U-Nets are stacked in each scale.
-              There are two branches in MNet, i.e., the background restoration branch and the mask prediction branch.
-              In the background restoration branch, we propose a different approach from current methods.
-              Instead of directly reconstructing the background image, we pay great attention to predicting the anti-watermark image.
-              In the watermark mask prediction branch, we adopt dice loss.
-              This further supervises the predicted mask for better prediction accuracy.
-              To make information flow more effective, we employ cross-layer feature fusion and intra-layer feature fusion among U-Nets.
-              Moreover, a scale reduction module is employed to capture multi-scale information effectively.
-              Our approach is evaluated on three different datasets, and the experimental results show that our approach achieves better performance than other state-of-the-art methods.
-              Code will be available at <a href="https://github.com/Aitchson-Hwang/MNet">https://github.com/Aitchson-Hwang/MNet</a>.
-            </p>
-          </details>
+          <a class="work-figure" href="assets/paper-figures/mnet.png" target="_blank" rel="noreferrer" aria-label="View the full-size MNet diagram">
+            <img src="assets/paper-figures/previews/mnet.webp" width="880" height="486" loading="lazy" decoding="async" alt="MNet’s background restoration and watermark mask prediction branches operate at three scales.">
+          </a>
         </li>
       </ul>
     </section>
